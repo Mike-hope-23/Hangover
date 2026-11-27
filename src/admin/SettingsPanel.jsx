@@ -46,7 +46,7 @@ export default function SettingsPanel() {
       <label className="a-field"><span className="a-label">Σύνδεσμος προφίλ Instagram</span>
         <input value={f.instagram_url || ""} onChange={set("instagram_url")} placeholder="https://www.instagram.com/…" inputMode="url" />
       </label>
-      <ImageField label="Banner στο κάτω μέρος" hint="Προτεινόμενο μέγεθος 1600×240 px." value={f.banner_url || ""} folder="banner" onChange={(u) => setF({ ...f, banner_url: u })} />
+      <ImageField label="Banner στο κάτω μέρος" hint="Προτεινόμενο μέγεθος 1920×300 px." value={f.banner_url || ""} folder="banner" onChange={(u) => setF({ ...f, banner_url: u })} />
       <label className="a-field"><span className="a-label">Σύνδεσμος banner (προαιρετικό)</span>
         <input value={f.banner_link || ""} onChange={set("banner_link")} inputMode="url" />
       </label>
