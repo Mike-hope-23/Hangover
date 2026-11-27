@@ -46,7 +46,14 @@ export default function SettingsPanel() {
       <label className="a-field"><span className="a-label">Σύνδεσμος προφίλ Instagram</span>
         <input value={f.instagram_url || ""} onChange={set("instagram_url")} placeholder="https://www.instagram.com/…" inputMode="url" />
       </label>
-      <ImageField label="Banner στο κάτω μέρος" hint="Προτεινόμενο μέγεθος 1920×300 px." value={f.banner_url || ""} folder="banner" onChange={(u) => setF({ ...f, banner_url: u })} />
+      <ImageField
+        label="Banner στο κάτω μέρος"
+        hint="Εικόνα ή βίντεο, προτεινόμενο μέγεθος 1920×300 px. Βίντεο: MP4, χωρίς ήχο (δεν ακούγεται), έως 15 MB, ιδανικά κάτω από 4 MB και 10–15 δευτερόλεπτα. Παίζει σε επανάληψη."
+        value={f.banner_url || ""}
+        folder="banner"
+        allowVideo
+        onChange={(u) => setF({ ...f, banner_url: u })}
+      />
       <label className="a-field"><span className="a-label">Σύνδεσμος banner (προαιρετικό)</span>
         <input value={f.banner_link || ""} onChange={set("banner_link")} inputMode="url" />
       </label>

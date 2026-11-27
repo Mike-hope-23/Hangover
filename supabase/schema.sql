@@ -68,7 +68,7 @@ create policy "settings: admin write" on public.site_settings
 
 -- ---------- Storage (posters, sponsor logos, banner) ----------
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('assets', 'assets', true, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
+values ('assets', 'assets', true, 15728640, array['image/jpeg', 'image/png', 'image/webp', 'video/mp4', 'video/webm'])
 on conflict (id) do update
   set public = true,
       file_size_limit = excluded.file_size_limit,

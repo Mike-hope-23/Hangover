@@ -1,6 +1,46 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LEGAL } from "../legal";
 import { safeUrl } from "../lib/format";
+
+const isVideoUrl = (url) => /\.(mp4|webm)(\?|#|$)/i.test(url || "");
+
+// The banner sits at the very bottom, so the video only starts downloading when the visitor
+// scrolls near it. Most visitors never get there, which keeps Supabase bandwidth low.
+// It plays muted and looped, and stays paused for visitors who ask for reduced motion.
+function BannerVideo({ src, label }) {
+  const ref = useRef(null);
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || near) return;
+    const io = new IntersectionObserver(
+      ([entry]) => entry.isIntersecting && setNear(true),
+      { rootMargin: "400px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !near) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce) el.play().catch(() => {});
+  }, [near]);
+
+  return (
+    <video
+      ref={ref}
+      src={near ? src : undefined}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-label={label}
+    />
+  );
+}
 
 function LegalDialog({ doc, onClose }) {
   return (
@@ -28,7 +68,12 @@ export default function Footer({ settings }) {
   // In dev, show the mock banner until a real one is uploaded in /admin, so the layout can be judged.
   // Production builds never show the placeholder.
   const bannerSrc = settings.banner_url || (import.meta.env.DEV ? "/mock/banner.svg" : "");
-  const banner = bannerSrc ? <img src={bannerSrc} alt="Χορηγοί και συνεργάτες" /> : null;
+  const bannerAlt = "Χορηγοί και συνεργάτες";
+  const banner = !bannerSrc ? null : isVideoUrl(bannerSrc) ? (
+    <BannerVideo src={bannerSrc} label={bannerAlt} />
+  ) : (
+    <img src={bannerSrc} alt={bannerAlt} loading="lazy" decoding="async" />
+  );
 
   return (
     <footer className="footer">

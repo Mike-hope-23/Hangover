@@ -25,6 +25,11 @@ The old Basic Display API is dead. Use *Instagram API with Instagram Login*:
    then update the Netlify variable. Put a calendar reminder every ~50 days (or automate with a scheduled function).
 Until a token is set, the page shows demo tiles. The token never reaches the browser.
 
+## Keeping costs at zero (free plans)
+- **Images are shrunk in the browser before upload** (longest side 1600 px, banner 1920 px, WebP). Posters drop from several MB to a few hundred KB, which keeps Supabase egress (5 GB/month on Free) low. Images uploaded before this change stay full size: re-upload old posters once to shrink them.
+- **Banner video** (MP4/WebM, max 15 MB) only downloads when the visitor scrolls near the footer. Keep it short and around 2–4 MB, no audio. Run `supabase/video-banner.sql` once on existing projects.
+- **`netlify/functions/keep-alive.mjs`** reads one row from Supabase every day, so a free project is never paused for a week of inactivity. Needs `VITE_SUPABASE_URL` and the key available to Functions in Netlify. Check it under Netlify > Logs > Functions > keep-alive.
+
 ## Replace before launch
 - `src/legal.js`: company details and legal texts (placeholders; have a lawyer review).
 - Footer banner: upload the designer's banner in /admin → Ρυθμίσεις (1600×240).

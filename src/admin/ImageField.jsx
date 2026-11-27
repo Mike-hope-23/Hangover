@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { uploadImage } from "./upload";
+import { uploadImage, isVideoUrl } from "./upload";
 
-export default function ImageField({ label, value, folder, onChange, hint }) {
+export default function ImageField({ label, value, folder, onChange, hint, allowVideo = false }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -12,7 +12,7 @@ export default function ImageField({ label, value, folder, onChange, hint }) {
     setBusy(true);
     setError("");
     try {
-      onChange(await uploadImage(file, folder));
+      onChange(await uploadImage(file, folder, { allowVideo }));
     } catch (err) {
       setError(err.message || "Η μεταφόρτωση απέτυχε.");
     }
@@ -24,11 +24,23 @@ export default function ImageField({ label, value, folder, onChange, hint }) {
       <span className="a-label">{label}</span>
       {hint && <span className="a-hint">{hint}</span>}
       <div className="a-image">
-        {value ? <img src={value} alt="" /> : <div className="a-image__empty">Καμία εικόνα</div>}
+        {!value ? (
+          <div className="a-image__empty">{allowVideo ? "Κανένα αρχείο" : "Καμία εικόνα"}</div>
+        ) : isVideoUrl(value) ? (
+          <video src={value} muted loop autoPlay playsInline />
+        ) : (
+          <img src={value} alt="" />
+        )}
         <div>
           <label className="a-btn a-btn--ghost">
-            {busy ? "Μεταφόρτωση…" : value ? "Αλλαγή εικόνας" : "Επιλογή εικόνας"}
-            <input type="file" accept="image/jpeg,image/png,image/webp" onChange={pick} disabled={busy} hidden />
+            {busy ? "Μεταφόρτωση…" : value ? (allowVideo ? "Αλλαγή αρχείου" : "Αλλαγή εικόνας") : allowVideo ? "Επιλογή εικόνας ή βίντεο" : "Επιλογή εικόνας"}
+            <input
+              type="file"
+              accept={"image/jpeg,image/png,image/webp" + (allowVideo ? ",video/mp4,video/webm" : "")}
+              onChange={pick}
+              disabled={busy}
+              hidden
+            />
           </label>
           {value && <button type="button" className="a-link" onClick={() => onChange("")}>Αφαίρεση</button>}
         </div>
