@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+<rect width="800" height="1000" fill="#ff5a36"/>
+<circle cx="520" cy="330" r="260" fill="#ffd23f"/><circle cx="330" cy="440" r="130" fill="#15161a"/><rect x="0" y="560" width="800" height="26" fill="#15161a"/><rect x="0" y="600" width="800" height="10" fill="#15161a"/>
+<text x="56" y="720" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="112" fill="#15161a">ΝΕΑ</text><text x="56" y="838" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="112" fill="#15161a">ΕΚΔΗΛΩΣΗ</text>
+<text x="58" y="962" font-family="Arial, sans-serif" font-weight="700" font-size="30" fill="#15161a">Σάββατο · Χώρος · Πόλη</text>
+<text x="58" y="70" font-family="Arial, sans-serif" font-weight="700" font-size="26" fill="#15161a">ΑΦΙΣΑ MOCKUP 800×1000</text>
+</svg>

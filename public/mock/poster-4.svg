@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+<rect width="800" height="1000" fill="#2a9d8f"/>
+<rect x="150" y="120" width="380" height="380" fill="#264653" transform="rotate(14 340 310)"/><circle cx="540" cy="400" r="150" fill="#e76f51"/>
+<text x="56" y="720" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="112" fill="#fff">ΧΕΙΜΩΝΙΑΤΙΚΗ</text><text x="56" y="838" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="112" fill="#fff">ΒΡΑΔΙΑ</text>
+<text x="58" y="962" font-family="Arial, sans-serif" font-weight="700" font-size="30" fill="#fff">Προηγούμενη εκδήλωση</text>
+<text x="58" y="70" font-family="Arial, sans-serif" font-weight="700" font-size="26" fill="#fff">ΑΦΙΣΑ MOCKUP 800×1000</text>
+</svg>

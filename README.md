@@ -1,0 +1,34 @@
+# Events site (React + Supabase + Netlify)
+
+Single page: current event poster + description → Instagram feed → timeline of past events → footer with banner and legal info.
+The client edits everything at **/admin** (no code).
+
+## How the client edits content
+Log in at `https://yoursite.com/admin`.
+- **Εκδηλώσεις**: add an event (poster, title, date, venue, description). The page shows the *next upcoming* event as the main one. Once its date passes, or a newer one is added, it moves into the timeline automatically. Nothing to delete or reorder.
+- **Κουμπιά & χορηγοί**: add buttons (tickets, Facebook event, any link) or sponsors (name + optional logo). Choose whether they appear on the current main event or only on one specific event.
+- **Ρυθμίσεις**: organizer name, Instagram profile link, footer banner (+ optional link).
+
+## Setup (once per client)
+1. **Supabase**: create a NEW project. SQL Editor → run `supabase/schema.sql`. Then Authentication → Users → add the client's user, and run the `update auth.users ...` statement at the bottom of the schema to make them admin. They must log in again afterwards.
+2. **Env vars**: copy `.env.example` to `.env` (local) and set the same variables in Netlify (Site settings → Environment variables): `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `INSTAGRAM_ACCESS_TOKEN`.
+3. **Deploy**: push to Git and connect to Netlify (build/publish/functions are in `netlify.toml`).
+4. **Local dev**: `npm install`, `npm run dev`. Without Supabase variables the site runs in demo mode with mock events. Use `netlify dev` to test the Instagram function.
+
+## Instagram
+The old Basic Display API is dead. Use *Instagram API with Instagram Login*:
+1. The account must be a professional (Business or Creator) account.
+2. developers.facebook.com → create an app → add the Instagram product → add the account as tester/roles → generate a token.
+3. Exchange for a long-lived token (60 days) and put it in `INSTAGRAM_ACCESS_TOKEN`.
+4. Refresh before it expires (token must be at least 24h old):
+   `GET https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=<TOKEN>`
+   then update the Netlify variable. Put a calendar reminder every ~50 days (or automate with a scheduled function).
+Until a token is set, the page shows demo tiles. The token never reaches the browser.
+
+## Replace before launch
+- `src/legal.js`: company details and legal texts (placeholders; have a lawyer review).
+- Footer banner: upload the designer's banner in /admin → Ρυθμίσεις (1600×240).
+- Remove `public/mock/` once real content exists.
+
+## Not tested live
+The admin screens and the Instagram function were not run against a real Supabase project or Instagram token. The public page, timeline, dialogs and build were tested in demo mode.
