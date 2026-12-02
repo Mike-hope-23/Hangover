@@ -2,12 +2,8 @@
 // real details and have the texts reviewed by a lawyer before launch.
 export const LEGAL = {
   company: "Επωνυμία εταιρείας",
-  details: [
-    "ΑΦΜ: ΧΧΧΧΧΧΧΧΧ",
-    "ΓΕΜΗ: ΧΧΧΧΧΧΧΧΧΧΧΧ",
-    "Διεύθυνση: Οδός 1, Πόλη, ΤΚ",
-    "Email: info@example.com",
-  ],
+  // Optional lines under the company name, e.g. "ΑΦΜ: …", "Email: …". Leave empty to hide them.
+  details: [],
   docs: [
     {
       id: "privacy",

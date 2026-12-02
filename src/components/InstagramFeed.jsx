@@ -16,7 +16,7 @@ export default function InstagramFeed({ profileUrl }) {
 
   useEffect(() => {
     let alive = true;
-    fetch("/.netlify/functions/instagram")
+    fetch("/api/instagram")
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error("instagram " + r.status))))
       .then((d) => {
         if (!alive) return;

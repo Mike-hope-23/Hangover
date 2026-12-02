@@ -91,11 +91,13 @@ export default function Footer({ settings }) {
       <div className="footer__legal">
         <div>
           <p className="footer__company">{LEGAL.company}</p>
-          <ul className="footer__details">
-            {LEGAL.details.map((d) => (
-              <li key={d}>{d}</li>
-            ))}
-          </ul>
+          {LEGAL.details.length > 0 && (
+            <ul className="footer__details">
+              {LEGAL.details.map((d) => (
+                <li key={d}>{d}</li>
+              ))}
+            </ul>
+          )}
         </div>
         <ul className="footer__docs">
           {LEGAL.docs.map((d) => (

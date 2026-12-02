@@ -4,3 +4,5 @@ dist
 .env.*
 !.env.example
 .netlify
+.dev.vars
+.wrangler
