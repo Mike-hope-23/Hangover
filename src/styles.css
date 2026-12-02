@@ -46,6 +46,24 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .nav a { text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
 .nav a:hover { border-color: var(--ink); }
 
+/* Mobile menu button: hidden on wide screens. Three bars that turn into an X when open. */
+.nav-toggle {
+  display: none; position: relative; width: 44px; height: 44px; margin-right: -10px;
+  background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink);
+}
+.nav-toggle span, .nav-toggle span::before, .nav-toggle span::after {
+  position: absolute; left: 11px; width: 22px; height: 2px; background: currentColor;
+  transition: transform .2s, opacity .2s;
+}
+.nav-toggle span { top: 21px; }
+.nav-toggle span::before, .nav-toggle span::after { content: ""; left: 0; }
+.nav-toggle span::before { top: -7px; }
+.nav-toggle span::after { top: 7px; }
+.nav-toggle[aria-expanded="true"] span { background: transparent; }
+.nav-toggle[aria-expanded="true"] span::before { transform: translateY(7px) rotate(45deg); background: var(--ink); }
+.nav-toggle[aria-expanded="true"] span::after { transform: translateY(-7px) rotate(-45deg); background: var(--ink); }
+.nav-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
 /* ---------- Hero ---------- */
 .hero { position: relative; padding: 120px var(--pad) 72px; overflow: hidden; }
 .hero--empty { min-height: 70vh; display: grid; place-items: center; text-align: center; }
@@ -189,8 +207,23 @@ a.ig__tile:hover .ig__cap, a.ig__tile:focus-visible .ig__cap { opacity: 1; }
   .tl-item[data-side="left"]::before, .tl-item[data-side="right"]::before { left: 3px; right: auto; }
   .footer__legal { grid-template-columns: 1fr; }
 }
+@media (max-width: 640px) {
+  .nav-toggle { display: block; }
+  .header--open { background: var(--wall); box-shadow: 0 1px 0 var(--rule); backdrop-filter: none; }
+  .nav {
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; gap: 0; padding: 4px var(--pad) 14px;
+    background: var(--wall); box-shadow: 0 1px 0 var(--rule), 0 18px 30px -20px rgba(0,0,0,.35);
+    font-size: 18px;
+    visibility: hidden; opacity: 0; transform: translateY(-6px);
+    transition: opacity .18s, transform .18s, visibility 0s .18s;
+  }
+  .nav--open { visibility: visible; opacity: 1; transform: none; transition: opacity .18s, transform .18s; }
+  .nav a { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .nav a:last-child { border-bottom: 0; }
+  .nav a:hover { border-color: var(--rule); }
+}
 @media (max-width: 560px) {
-  .nav { gap: 14px; font-size: 14px; }
   .brand__word { font-size: 26px; }
   .header { gap: 12px; }
   .ig { grid-template-columns: repeat(2, 1fr); }
